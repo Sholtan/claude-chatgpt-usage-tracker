@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Claude &amp; ChatGPT Usage Tracker</string>
+    <string name="widget_desc">Your Claude and ChatGPT limits at a glance</string>
+</resources>

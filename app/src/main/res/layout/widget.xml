@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_bg" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="AI Usage" android:textColor="#FFF4F4F5" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/w_updated" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="end" android:layout_marginEnd="6dp" android:textColor="#FF6B6B73" android:textSize="11sp" android:maxLines="1" />
+            <ImageView android:id="@+id/w_refresh" android:layout_width="26dp" android:layout_height="26dp"
+                android:padding="4dp" android:src="@drawable/ic_refresh" android:contentDescription="Refresh" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="8dp" android:layout_height="8dp" android:src="@drawable/dot_claude" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="7dp"
+                android:text="Claude" android:textColor="#FFF4F4F5" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
+            <TextView android:id="@+id/c_reset" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="end" android:textColor="#FF6B6B73" android:textSize="11sp" android:maxLines="1" />
+        </LinearLayout>
+        <TextView android:id="@+id/c_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="#FF9C9CA3" android:textSize="12sp" android:visibility="gone" />
+        <LinearLayout android:id="@+id/c_row1" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/c_lbl1" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:textColor="#FF9C9CA3" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+            <ProgressBar android:id="@+id/c_bar1" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="7dp"
+                android:minHeight="7dp" android:maxHeight="7dp" android:max="100" android:progress="0"
+                android:progressDrawable="@drawable/bar_claude" />
+            <TextView android:id="@+id/c_pct1" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:gravity="end" android:textColor="#FFF4F4F5" android:textSize="12sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" android:text="–" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c_row2" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/c_lbl2" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:textColor="#FF9C9CA3" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+            <ProgressBar android:id="@+id/c_bar2" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="7dp"
+                android:minHeight="7dp" android:maxHeight="7dp" android:max="100" android:progress="0"
+                android:progressDrawable="@drawable/bar_claude" />
+            <TextView android:id="@+id/c_pct2" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:gravity="end" android:textColor="#FFF4F4F5" android:textSize="12sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" android:text="–" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="9dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="8dp" android:layout_height="8dp" android:src="@drawable/dot_gpt" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="7dp"
+                android:text="ChatGPT · Codex" android:textColor="#FFF4F4F5" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
+            <TextView android:id="@+id/g_reset" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="end" android:textColor="#FF6B6B73" android:textSize="11sp" android:maxLines="1" />
+        </LinearLayout>
+        <TextView android:id="@+id/g_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="#FF9C9CA3" android:textSize="12sp" android:visibility="gone" />
+        <LinearLayout android:id="@+id/g_row1" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/g_lbl1" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:textColor="#FF9C9CA3" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+            <ProgressBar android:id="@+id/g_bar1" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="7dp"
+                android:minHeight="7dp" android:maxHeight="7dp" android:max="100" android:progress="0"
+                android:progressDrawable="@drawable/bar_gpt" />
+            <TextView android:id="@+id/g_pct1" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:gravity="end" android:textColor="#FFF4F4F5" android:textSize="12sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" android:text="–" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/g_row2" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/g_lbl2" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:textColor="#FF9C9CA3" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+            <ProgressBar android:id="@+id/g_bar2" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="7dp"
+                android:minHeight="7dp" android:maxHeight="7dp" android:max="100" android:progress="0"
+                android:progressDrawable="@drawable/bar_gpt" />
+            <TextView android:id="@+id/g_pct2" android:layout_width="44dp" android:layout_height="wrap_content"
+                android:gravity="end" android:textColor="#FFF4F4F5" android:textSize="12sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" android:text="–" />
+        </LinearLayout>
+</LinearLayout>
