@@ -33,9 +33,16 @@ class MainActivity : ComponentActivity() {
         val scroll = ScrollView(this).apply { setBackgroundColor(Ui.BG); isFillViewport = true }
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scroll.addView(content)
-        ViewCompat.setOnApplyWindowInsetsListener(scroll) { _, insets ->
+        // Solid band behind the status bar so scrolled content doesn't run under the clock and icons.
+        val statusScrim = View(this).apply { setBackgroundColor(Ui.BG) }
+        val root = FrameLayout(this).apply {
+            addView(scroll, FrameLayout.LayoutParams(-1, -1))
+            addView(statusScrim, FrameLayout.LayoutParams(-1, 0, Gravity.TOP))
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             content.setPadding(dp(20), b.top + dp(24), dp(20), b.bottom + dp(28))
+            statusScrim.layoutParams = statusScrim.layoutParams.apply { height = b.top }
             insets
         }
 
@@ -66,7 +73,7 @@ class MainActivity : ComponentActivity() {
             content.addView(it, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
         }
 
-        setContentView(scroll)
+        setContentView(root)
         Scheduler.ensurePeriodic(this)
     }
 

@@ -94,6 +94,8 @@ object Fetcher {
         val windows = keys.mapNotNull { k ->
             val w = data.optJSONObject(k) ?: return@mapNotNull null
             if (!w.has("utilization") || w.isNull("utilization")) return@mapNotNull null
+            // Extra usage at 0% just means it isn't in use; don't show an empty bar for it.
+            if (k == "extra_usage" && w.optDouble("utilization", 0.0) <= 0.0) return@mapNotNull null
             UsageWindow(claudeLabel(k), w.optDouble("utilization", 0.0), parseIso(w.optStringOrNull("resets_at")))
         }
         val tier = o.optStringOrNull("tier") ?: ""
