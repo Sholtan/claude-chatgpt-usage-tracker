@@ -2,6 +2,17 @@
 
 An Android app and home-screen widget that shows how much of your **Claude** plan limits and **ChatGPT (Codex)** limits you've used — without opening either website.
 
+<table>
+  <tr>
+    <th>Home-screen widget</th>
+    <th>App</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/widget.png" alt="Widget showing Claude and ChatGPT Codex 5-hour and weekly usage bars" width="380"></td>
+    <td valign="top"><img src="docs/app.png" alt="App screen with usage rings and bars for Claude and ChatGPT" width="300"></td>
+  </tr>
+</table>
+
 - 5-hour and weekly limits as percentages, with reset times
 - Extra Claude limits when your plan has them (for example Claude Duet)
 - Home-screen widget that refreshes about every 15 minutes, or on tap
