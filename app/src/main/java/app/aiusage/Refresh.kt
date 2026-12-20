@@ -32,7 +32,9 @@ object Refresh {
             val merged = if (fresh.error != null && fresh.signedIn && prev != null && prev.windows.isNotEmpty()) {
                 prev.copy(error = fresh.error)
             } else fresh
-            Store.save(c, s, merged)
+            val withBilling = if (merged.signedIn && merged.nextPayment == null && prev?.signedIn == true)
+                merged.copy(nextPayment = prev.nextPayment, costUsd = prev.costUsd) else merged
+            Store.save(c, s, withBilling)
         }
         Store.setLastRefresh(c, System.currentTimeMillis())
         UsageWidget.updateAll(c)

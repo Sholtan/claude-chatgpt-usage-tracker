@@ -167,6 +167,11 @@ class MainActivity : ComponentActivity() {
             u.error != null -> card.addView(text("Couldn't update: ${u.error}", 13f, Ui.AMBER).apply { setPadding(0, dp(14), 0, 0) })
         }
 
+        // Billing: next payment date and monthly cost
+        val date = u.nextPayment?.let { java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault()).format(java.util.Date(it)) } ?: "—"
+        val cost = u.costUsd?.let { "$" + (if (it % 1.0 == 0.0) it.toInt().toString() else "%.2f".format(it)) } ?: "—"
+        card.addView(text("Next payment: $date · $cost", 13f, Ui.DIM).apply { setPadding(0, dp(16), 0, 0) })
+
         // Footer: updated time · sign out
         val foot = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL

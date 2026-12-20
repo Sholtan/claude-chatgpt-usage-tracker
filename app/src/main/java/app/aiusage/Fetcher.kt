@@ -108,11 +108,54 @@ object Fetcher {
             "claude_pro" in caps -> "Pro"
             else -> null
         }
+        val bill = o.optJSONObject("billing")
         return ServiceUsage(
             true, windows, plan,
             error = if (windows.isEmpty()) "No usage data yet" else null,
             updatedAt = now,
+            nextPayment = bill?.let { findDate(it, CLAUDE_DATE_KEYS) },
+            costUsd = claudePrice(plan),
         )
+    }
+
+    // ---------- billing ----------
+
+    private val CLAUDE_DATE_KEYS = listOf("next_charge_date", "next_billing_date", "next_payment_date",
+        "current_period_end", "renews_at", "renewal_date")
+    private val GPT_DATE_KEYS = listOf("renews_at", "active_until", "next_billing_date", "current_period_end", "expires_at")
+
+    // List prices in USD per month; null (shown as "—") when the plan isn't recognised.
+    private fun claudePrice(plan: String?): Double? = when (plan) {
+        "Pro" -> 20.0
+        "Max 5×" -> 100.0
+        "Max 20×" -> 200.0
+        else -> null
+    }
+
+    private fun chatGptPrice(plan: String?): Double? = when (plan?.lowercase()) {
+        "plus" -> 20.0
+        "pro" -> 200.0
+        else -> null
+    }
+
+    /** Depth-first search for the first of [keys] (in priority order) holding a parseable date. */
+    private fun findDate(o: JSONObject, keys: List<String>): Long? {
+        for (k in keys) {
+            if (o.has(k) && !o.isNull(k)) parseDate(o.opt(k))?.let { return it }
+        }
+        for (k in o.keys()) {
+            (o.opt(k) as? JSONObject)?.let { sub -> findDate(sub, keys)?.let { return it } }
+        }
+        return null
+    }
+
+    private fun parseDate(v: Any?): Long? = when (v) {
+        is Number -> v.toLong().let { if (it < 10_000_000_000L) it * 1000L else it }.takeIf { it > 0 }
+        is String -> runCatching { OffsetDateTime.parse(v).toInstant().toEpochMilli() }.getOrNull()
+            ?: runCatching {
+                java.time.LocalDate.parse(v.take(10)).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            }.getOrNull()
+        else -> null
     }
 
     // Unknown keys are internal code names; the sundial one matched "Claude Duet" on claude.ai.
@@ -145,10 +188,13 @@ object Fetcher {
         }
         val plan = (data.optStringOrNull("plan_type") ?: o.optStringOrNull("plan"))
             ?.replaceFirstChar { it.uppercase() }
+        val bill = o.optJSONObject("billing")
         return ServiceUsage(
             true, windows, plan,
             error = if (windows.isEmpty()) "No usage data yet" else null,
             updatedAt = now,
+            nextPayment = bill?.let { findDate(it, GPT_DATE_KEYS) },
+            costUsd = chatGptPrice(plan),
         )
     }
 
@@ -224,7 +270,13 @@ object Fetcher {
                      || orgs.find(o => caps(o).includes('chat')) || orgs[0];
             const u = await fetch('/api/organizations/' + org.uuid + '/usage', {credentials: 'include', headers: {accept: 'application/json'}});
             if (!isJson(u)) { out({blocked: true, status: u.status}); return; }
-            out({auth: true, status: u.status, caps: caps(org), tier: org.rate_limit_tier || null, data: await u.json()});
+            const data = await u.json();
+            let billing = null;
+            try {
+              const b = await fetch('/api/organizations/' + org.uuid + '/subscription_details', {credentials: 'include', headers: {accept: 'application/json'}});
+              if (b.ok && isJson(b)) billing = await b.json();
+            } catch (e) {}
+            out({auth: true, status: u.status, caps: caps(org), tier: org.rate_limit_tier || null, data, billing});
           } catch (e) { out({error: String(e)}); }
         })();
     """.trimIndent()
@@ -243,7 +295,14 @@ object Fetcher {
             const u = await fetch('/backend-api/wham/usage', {credentials: 'include', headers: h});
             if (u.status === 401) { out({auth: false}); return; }
             if (!isJson(u)) { out({blocked: true, status: u.status}); return; }
-            out({auth: true, status: u.status, plan: (sess.account && sess.account.planType) || null, data: await u.json()});
+            const data = await u.json();
+            let billing = null;
+            try {
+              const q = sess.account && sess.account.id ? '?account_id=' + encodeURIComponent(sess.account.id) : '';
+              const b = await fetch('/backend-api/subscriptions' + q, {credentials: 'include', headers: h});
+              if (b.ok && isJson(b)) billing = await b.json();
+            } catch (e) {}
+            out({auth: true, status: u.status, plan: (sess.account && sess.account.planType) || null, data, billing});
           } catch (e) { out({error: String(e)}); }
         })();
     """.trimIndent()

@@ -24,12 +24,16 @@ data class ServiceUsage(
     val plan: String? = null,
     val error: String? = null,
     val updatedAt: Long = 0L,
+    val nextPayment: Long? = null,
+    val costUsd: Double? = null,
 ) {
     fun toJson(): String = JSONObject().apply {
         put("signedIn", signedIn)
         put("plan", plan)
         put("error", error)
         put("updatedAt", updatedAt)
+        put("nextPayment", nextPayment ?: -1L)
+        put("costUsd", costUsd ?: -1.0)
         put("windows", JSONArray().apply {
             windows.forEach { w ->
                 put(JSONObject().apply {
@@ -58,6 +62,8 @@ data class ServiceUsage(
                 plan = o.optStringOrNull("plan"),
                 error = o.optStringOrNull("error"),
                 updatedAt = o.optLong("updatedAt"),
+                nextPayment = o.optLong("nextPayment", -1L).takeIf { it > 0 },
+                costUsd = o.optDouble("costUsd", -1.0).takeIf { it >= 0 },
             )
         }.getOrNull()
     }
